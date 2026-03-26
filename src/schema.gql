@@ -1,0 +1,143 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type UserModel {
+  id: String!
+  name: String!
+  email: String!
+  password: String!
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type LoginOutput {
+  token: String!
+  refreshToken: String!
+  user: UserModel!
+}
+
+type Channel {
+  id: String!
+  name: String!
+  description: String
+  userId: String!
+  user: UserModel!
+}
+
+type Video {
+  id: String!
+  title: String!
+  description: String
+  url: String!
+  channelId: String!
+  status: VideoStatus!
+  createdAt: DateTime
+  updatedAt: DateTime
+  channel: Channel!
+  publicVideoUrl: String!
+}
+
+enum VideoStatus {
+  PENDING
+  READY
+}
+
+type Comment {
+  id: String!
+  content: String!
+  videoId: String!
+  userId: String!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  video: Video!
+  user: UserModel!
+}
+
+type Query {
+  users: [UserModel!]!
+  channels: [Channel!]!
+  channel(id: ID!): Channel!
+  videos: [Video!]!
+  video(id: String!): Video!
+  comment(id: String!): Comment!
+}
+
+type Mutation {
+  createUser(input: CreateUserInput!): UserModel!
+  login(input: LoginInput!): LoginOutput!
+  createChannel(createChannelInput: CreateChannelInput!): Channel!
+  updateChannel(updateChannelInput: UpdateChannelInput!): Channel!
+  removeChannel(id: ID!): Channel!
+  createVideo(createVideoInput: CreateVideoInput!): Video!
+  updateVideo(id: String!, updateVideoInput: UpdateVideoInput!): Video!
+  removeVideo(id: String!): Video!
+  createComment(createCommentInput: CreateCommentInput!): Comment!
+  updateComment(updateCommentInput: UpdateCommentInput!): Comment!
+  removeComment(id: String!): Comment!
+}
+
+input CreateUserInput {
+  name: String!
+  email: String!
+  password: String!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+input CreateChannelInput {
+  name: String!
+  description: String
+  userId: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input UpdateChannelInput {
+  name: String
+  description: String
+  userId: String
+  createdAt: DateTime
+  updatedAt: DateTime
+  id: ID!
+}
+
+input CreateVideoInput {
+  title: String!
+  description: String
+  channelId: String!
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+input UpdateVideoInput {
+  title: String
+  description: String
+  channelId: String
+  createdAt: DateTime
+  updatedAt: DateTime
+  status: String
+}
+
+input CreateCommentInput {
+  videoId: String!
+  content: String!
+}
+
+input UpdateCommentInput {
+  videoId: String
+  content: String
+  id: String!
+}
+
+type Subscription {
+  commentCreated(videoId: String!): Comment!
+}
